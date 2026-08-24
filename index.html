@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- Judul & deskripsi ini yang muncul di Google dan saat link dibagikan -->
+<title>Naura Azzahra — mahasiswa Manajemen Rekayasa, bikin aplikasi Android</title>
+<meta name="description" content="Mahasiswa Manajemen Rekayasa yang belajar bikin aplikasi Android dengan Kotlin Multiplatform. Ini yang lagi saya bangun." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --ink:#17171c;
+    --ground:#f0eef6;
+    --plum:#46315e;
+    --plum-soft:#6b5288;
+    --saffron:#e8a33d;
+    --coral:#e86a5c;
+    --slate:#6b6b78;
+    --line:rgba(23,23,28,.14);
+
+    --display:"Bricolage Grotesque",system-ui,sans-serif;
+    --body:"Public Sans",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--ground);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--plum-soft);
+    margin:0 0 18px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:88px 0 8px}
+  .hero h1{
+    font-family:var(--display);
+    font-weight:800;
+    font-size:clamp(38px,8vw,76px);
+    line-height:.98;
+    letter-spacing:-.03em;
+    margin:0 0 22px;
+  }
+  .hero h1 em{font-style:normal;color:var(--plum)}
+  .lede{
+    font-size:clamp(17px,2.4vw,21px);
+    max-width:56ch;
+    margin:0 0 34px;
+    color:#2c2c34;
+  }
+
+  /* ---------- signature: allocation bar ---------- */
+  .alloc{margin:56px 0 96px}
+  .alloc-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px;
+  }
+  .alloc-head h2{
+    font-family:var(--display);font-weight:600;font-size:15px;
+    letter-spacing:.02em;margin:0;
+  }
+  .alloc-total{font-family:var(--mono);font-size:12px;color:var(--slate)}
+
+  .bar{
+    display:flex;width:100%;height:64px;border-radius:4px;overflow:hidden;
+    border:1px solid rgba(23,23,28,.2);background:#fff;
+  }
+  .seg{
+    border:0;padding:0;cursor:pointer;position:relative;
+    transition:flex-grow .45s cubic-bezier(.2,.7,.3,1),filter .2s ease;
+    filter:saturate(.82);
+  }
+  .seg:not(:last-child){border-right:1px solid rgba(255,255,255,.55)}
+  .seg span{
+    position:absolute;left:9px;bottom:8px;
+    font-family:var(--mono);font-size:11px;color:#fff;
+    opacity:.9;pointer-events:none;
+  }
+  .seg:hover,.seg:focus-visible,.seg[aria-pressed="true"]{filter:saturate(1.15)}
+  .seg:focus-visible{outline:3px solid var(--ink);outline-offset:3px;z-index:2}
+  .seg[aria-pressed="true"]{flex-grow:1.5}
+
+  .alloc-note{
+    margin-top:16px;min-height:52px;
+    display:flex;gap:14px;align-items:flex-start;
+  }
+  .alloc-note .dot{width:11px;height:11px;border-radius:2px;margin-top:7px;flex:none}
+  .alloc-note p{margin:0;max-width:52ch;font-size:15.5px;color:#33333c}
+  .alloc-note strong{font-weight:600}
+
+  /* ---------- sections ---------- */
+  section{padding:0 0 88px}
+  .sec-title{
+    font-family:var(--display);font-weight:800;
+    font-size:clamp(26px,4.4vw,38px);letter-spacing:-.02em;
+    margin:0 0 28px;
+  }
+
+  /* ---------- projects ---------- */
+  .proj{
+    border-top:1px solid var(--line);
+    padding:26px 0;
+    display:grid;grid-template-columns:88px 1fr;gap:24px;
+  }
+  .proj:last-child{border-bottom:1px solid var(--line)}
+  .proj-meta{font-family:var(--mono);font-size:11.5px;color:var(--slate);line-height:1.8}
+  .status{
+    display:inline-block;padding:2px 7px;border-radius:3px;
+    background:var(--plum);color:#fff;font-size:10.5px;letter-spacing:.04em;
+  }
+  .status.paused{background:#8a8a96}
+  .proj h3{
+    font-family:var(--display);font-weight:600;font-size:24px;
+    letter-spacing:-.01em;margin:0 0 8px;
+  }
+  .proj p{margin:0 0 14px;max-width:60ch}
+  .swatches{display:flex;gap:6px;margin:0 0 14px}
+  .swatches i{width:22px;height:22px;border-radius:3px;display:block;border:1px solid rgba(0,0,0,.1)}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px;padding:0;list-style:none}
+  .tags li{
+    font-family:var(--mono);font-size:11.5px;color:var(--plum);
+    border:1px solid rgba(70,49,94,.3);border-radius:3px;padding:2px 8px;
+  }
+  .proj a.link{
+    font-family:var(--mono);font-size:13px;color:var(--plum);
+    text-decoration:none;border-bottom:1.5px solid var(--saffron);padding-bottom:1px;
+  }
+  .proj a.link:hover{background:var(--saffron);border-color:var(--saffron)}
+
+  /* ---------- toolbox ---------- */
+  .tools{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+  .tools li{
+    font-family:var(--mono);font-size:13px;
+    background:#fff;border:1px solid var(--line);border-radius:3px;padding:7px 12px;
+  }
+  .tools li b{font-weight:500;color:var(--plum)}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--plum);color:#fff;border-radius:6px;padding:40px 32px;margin-bottom:64px}
+  .contact h2{font-family:var(--display);font-weight:800;font-size:clamp(24px,4vw,34px);margin:0 0 10px;letter-spacing:-.02em}
+  .contact p{margin:0 0 26px;color:rgba(255,255,255,.82);max-width:48ch}
+  .contact ul{display:flex;flex-wrap:wrap;gap:12px;padding:0;margin:0;list-style:none}
+  .contact a{
+    display:inline-block;font-family:var(--mono);font-size:13.5px;text-decoration:none;
+    background:var(--saffron);color:var(--ink);padding:10px 16px;border-radius:4px;
+  }
+  .contact a:hover{background:#fff}
+  .contact a:focus-visible,.seg:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+
+  footer{
+    border-top:1px solid var(--line);padding:22px 0 48px;
+    font-family:var(--mono);font-size:11.5px;color:var(--slate);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+
+  @media (max-width:620px){
+    .hero{padding-top:56px}
+    .bar{height:56px}
+    .seg span{font-size:10px;left:6px}
+    .proj{grid-template-columns:1fr;gap:10px}
+    .contact{padding:32px 22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <p class="eyebrow">Manajemen Rekayasa · Android · Kotlin</p>
+    <h1>Saya belajar bikin aplikasi dengan cara <em>membangunnya.</em></h1>
+    <!-- GANTI: satu paragraf tentang kamu, pakai bahasa sendiri -->
+    <p class="lede">
+      Halo, saya <strong>Naura Azzahra</strong>. Mahasiswa Manajemen Rekayasa yang lagi belajar
+      pengembangan Android dari nol — Kotlin Multiplatform, Compose, dan sedikit-sedikit
+      kontribusi ke proyek open source. Halaman ini isinya yang benar-benar saya kerjakan,
+      termasuk yang masih setengah jadi.
+    </p>
+  </header>
+
+  <!-- ============ ALOKASI (signature) ============ -->
+  <!-- GANTI: angka & teksnya. Total width harus 100. -->
+  <section class="alloc" aria-labelledby="alloc-title">
+    <div class="alloc-head">
+      <h2 id="alloc-title">Alokasi waktu semester ini</h2>
+      <span class="alloc-total">klik salah satu · total 100%</span>
+    </div>
+
+    <div class="bar" role="group" aria-label="Pembagian waktu">
+      <button class="seg" style="flex:45;background:#46315e"
+        data-label="Kuliah — 45%"
+        data-note="Manajemen Rekayasa. Di sini saya ketemu Python, dan cara berpikir soal alokasi sumber daya — yang ternyata kepakai banget waktu bikin aplikasi."
+        aria-pressed="false"><span>Kuliah 45%</span></button>
+
+      <button class="seg" style="flex:25;background:#e86a5c"
+        data-label="Bikin aplikasi — 25%"
+        data-note="Getaway, perencana budget liburan. Proyek yang paling banyak makan waktu, sekaligus paling banyak ngajarin."
+        aria-pressed="false"><span>Aplikasi 25%</span></button>
+
+      <button class="seg" style="flex:15;background:#e8a33d"
+        data-label="Open source — 15%"
+        data-note="Baca kode orang lain, pahami repo yang besar, kirim perubahan kecil. Bagian paling susah, sekaligus paling cepat bikin naik level."
+        aria-pressed="false"><span>Open source 15%</span></button>
+
+      <button class="seg" style="flex:15;background:#6b5288"
+        data-label="Belajar AI — 15%"
+        data-note="Mendalami cara pakai Gemini untuk kerja kampus, supaya bisa saya ajarkan lagi ke teman-teman."
+        aria-pressed="false"><span>Belajar AI 15%</span></button>
+    </div>
+
+    <div class="alloc-note" id="alloc-note" aria-live="polite">
+      <span class="dot" style="background:#46315e"></span>
+      <p><strong>Kuliah — 45%.</strong> Manajemen Rekayasa. Di sini saya ketemu Python, dan cara berpikir soal alokasi sumber daya — yang ternyata kepakai banget waktu bikin aplikasi.</p>
+    </div>
+  </section>
+
+  <!-- ============ PROYEK ============ -->
+  <section aria-labelledby="proyek">
+    <h2 class="sec-title" id="proyek">Yang lagi dibangun</h2>
+
+    <article class="proj">
+      <div class="proj-meta">
+        <span class="status">jalan</span><br />
+        2026
+      </div>
+      <div>
+        <h3>Getaway</h3>
+        <p>
+          Aplikasi Android untuk menyusun budget liburan <em>sebelum</em> berangkat, bukan mencatat
+          pengeluaran setelahnya. Kamu isi tujuan, durasi, jumlah orang, lalu tiap item biaya bisa
+          dikali jumlah orang (tiket, aktivitas) atau dibagi rata (villa, sewa mobil). Totalnya
+          langsung kelihatan, per orang maupun keseluruhan.
+        </p>
+        <div class="swatches" aria-hidden="true">
+          <i style="background:#e86a5c"></i><i style="background:#e8a33d"></i><i style="background:#fdf6ec"></i>
+        </div>
+        <ul class="tags">
+          <li>Kotlin Multiplatform</li><li>Compose Multiplatform</li><li>Material 3</li>
+        </ul>
+        <!-- GANTI kalau username/repo berubah -->
+        <a class="link" href="https://github.com/magnolerys/getaway">Lihat repo →</a>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-meta">
+        <span class="status">kontribusi</span><br />
+        2026
+      </div>
+      <div>
+        <h3>Amaze File Manager</h3>
+        <p>
+          Proyek open source file manager Android. Saya ambil satu isu: hasil pencarian belum bisa
+          membawa pengguna ke folder tempat file itu berada. Solusi yang saya usulkan dan kerjakan —
+          tekan lama pada hasil pencarian untuk lompat ke folder induknya, tanpa mengubah perilaku
+          tap yang sudah ada.
+        </p>
+        <ul class="tags">
+          <li>Kotlin</li><li>Android</li><li>RecyclerView</li>
+        </ul>
+        <a class="link" href="https://github.com/TeamAmaze/AmazeFileManager/issues/4695">Lihat isunya →</a>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-meta">
+        <span class="status paused">arsip</span><br />
+        2026
+      </div>
+      <div>
+        <h3>Myprojectnaura</h3>
+        <p>
+          Proyek pertama saya: aplikasi daftar tugas dengan tambah, hapus, cari, urutkan, dan level
+          prioritas. Datanya disimpan pakai SQLDelight supaya tidak hilang saat aplikasi ditutup.
+          Berhenti di tengah jalan, tapi ini tempat saya pertama kali paham struktur proyek
+          Multiplatform — dan sengaja saya biarkan apa adanya.
+        </p>
+        <ul class="tags">
+          <li>Kotlin Multiplatform</li><li>SQLDelight</li><li>Compose</li>
+        </ul>
+        <a class="link" href="https://github.com/magnolerys/myprojectnaura">Lihat repo →</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ TOOLBOX ============ -->
+  <section aria-labelledby="tools">
+    <h2 class="sec-title" id="tools">Yang saya pakai</h2>
+    <ul class="tools">
+      <li><b>Kotlin</b> — bahasa utama sekarang</li>
+      <li><b>Compose Multiplatform</b> — semua antarmuka di atas</li>
+      <li><b>Android Studio</b> + emulator</li>
+      <li><b>SQLDelight</b> — penyimpanan lokal</li>
+      <li><b>Git &amp; GitHub</b></li>
+      <li><b>Python</b> — dari kuliah</li>
+      <li><b>Figma</b> / Storyset — aset &amp; tata letak</li>
+    </ul>
+  </section>
+
+  <!-- ============ KONTAK ============ -->
+  <section class="contact" aria-labelledby="kontak">
+    <h2 id="kontak">Mari terhubung</h2>
+    <p>
+      Terbuka untuk kolaborasi proyek kampus, ngobrol soal Android, atau sekadar tukar pengalaman
+      belajar ngoding dari nol.
+    </p>
+    <ul>
+      <li><a href="https://github.com/magnolerys">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/naurakrbna/">LinkedIn</a></li>
+      <li><a href="mailto:naurakaribiana@gmail.com">Email</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Naura Azzahra · Indonesia</span>
+    <span>Dibuat sendiri, tanpa template · 2026</span>
+  </footer>
+
+</main>
+
+<script>
+  (function () {
+    var segs = document.querySelectorAll('.seg');
+    var note = document.getElementById('alloc-note');
+
+    function select(btn) {
+      segs.forEach(function (s) { s.setAttribute('aria-pressed', String(s === btn)); });
+      note.innerHTML =
+        '<span class="dot" style="background:' + btn.style.background + '"></span>' +
+        '<p><strong>' + btn.dataset.label + '.</strong> ' + btn.dataset.note + '</p>';
+    }
+
+    segs.forEach(function (btn) {
+      btn.addEventListener('click', function () { select(btn); });
+    });
+
+    if (segs.length) segs[0].setAttribute('aria-pressed', 'true');
+  })();
+</script>
+
+</body>
+</html>
